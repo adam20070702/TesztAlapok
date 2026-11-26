@@ -1,0 +1,20 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace TesztAlapok
+{
+    public class Matematika
+    {
+        public int Dupla(int x)
+        {
+            if (x >= int.MaxValue / 2)
+            {
+                throw new OverflowException("Túl nagy számérték");
+            }
+            return 2 * x;
+        }
+    }
+}
