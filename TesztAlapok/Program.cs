@@ -1,4 +1,6 @@
-﻿namespace TesztAlapok
+﻿using System.Threading.Channels;
+
+namespace TesztAlapok
 {
     internal class Program
     {
@@ -15,7 +17,7 @@
             {
                 Console.WriteLine(ex.Message);
             }
-
+            Console.WriteLine(m.Szamolas(10));
         }
     }
 }

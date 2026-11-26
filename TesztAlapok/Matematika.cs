@@ -18,5 +18,10 @@ namespace TesztAlapok
             return 2 * x;
         }
 
+        public double Szamolas(double x)
+        {
+            return Math.Sqrt(x * 3);
+        }
+
     }
 }
