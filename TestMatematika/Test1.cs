@@ -1,10 +1,17 @@
-﻿using TesztAlapok;
+﻿using System.Data;
+using TesztAlapok;
 
 namespace TestMatematika
 {
     [TestClass]
     public sealed class Test1
     {
+        Matematika m = null;
+        [TestInitialize]
+        public void TestIntitialize() 
+        {
+            m = new Matematika();
+        }
         [TestMethod]
         [DataRow(1, 2)]
         [DataRow(5, 10)]
@@ -31,5 +38,16 @@ namespace TestMatematika
             int act = m.Dupla(input);
             Assert.AreNotEqual(expected, act);
         }
+        [TestMethod]
+        [DataRow(int.MaxValue)]
+        [DataRow(int.MinValue)]
+        public void TestDuplaException(int input)
+        {
+            Matematika m = new Matematika();
+            Assert.ThrowsException<OverflowException>(
+                ()=>m.Dupla(input)
+                );
+        }
+
     }
 }

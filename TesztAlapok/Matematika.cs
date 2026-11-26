@@ -10,11 +10,13 @@ namespace TesztAlapok
     {
         public int Dupla(int x)
         {
-            if (x >= int.MaxValue / 2)
+            if (x >= int.MaxValue / 2 || x <= int.MinValue)
             {
                 throw new OverflowException("Túl nagy számérték");
             }
+
             return 2 * x;
         }
+
     }
 }
